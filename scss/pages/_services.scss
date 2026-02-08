@@ -1,0 +1,15 @@
+/* scss/pages/_services.scss */
+.services-section,
+.services {
+	min-height: 100vh;
+	padding: 6rem 0;
+	background-color: var(--theme-bg-primary);
+}
+
+@media (min-width: 768px) {
+
+	.services-section,
+	.services {
+		padding: 8rem 0;
+	}
+}

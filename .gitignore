@@ -1,0 +1,214 @@
+# ============================
+# OS / system files
+# ============================
+.DS_Store
+.AppleDouble
+.LSOverride
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.Trash-*
+
+# ============================
+# Node / npm
+# ============================
+node_modules/
+npm-debug.log*
+package-lock.json.saved
+# Keep main lockfile tracked (for reproducible npm installs)
+# DO NOT ignore:
+# package-lock.json
+
+# ============================
+# Build / dist / compiled
+# ============================
+dist/
+build/
+public/build/
+tmp/
+temp/
+.cache/
+.parcel-cache/
+.next/
+out/
+coverage/
+*.log
+
+# Compiled CSS/JS bundles and maps
+*.min.css
+*.min.js
+*.bundle.js
+*.bundle.js.map
+*.bundle.css.map
+*.map
+
+# Sass / CSS cache
+.sass-cache/
+*.scssc
+
+# TypeScript / transpiled artifacts
+*.tsbuildinfo
+
+# ============================
+# Docs (keep private)
+# ============================
+doc/
+docs/
+documentation/
+
+# ============================
+# Dev-only folders & scripts
+# ============================
+dev/
+dev-*/
+scripts/
+tasks/
+tools/
+bin/
+dev-scripts/
+build-scripts/
+*.task.js
+*.task.mjs
+*.task.cjs
+*.task.ts
+
+# ============================
+# Uploads / user content
+# ============================
+uploads/
+upload/
+user_uploads/
+user-content/
+*.upload.tmp
+*.part
+public/uploads/
+public/user-content/
+
+# ============================
+# IDE / editor (fully private)
+# ============================
+.vscode/
+.idea/
+*.iml
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+
+# ============================
+# Environment / secrets
+# ============================
+.env
+.env.*
+# No env examples or templates committed
+
+# ============================
+# Local config / tool configs
+# ============================
+.npmrc
+*.local
+*.local.*
+*.local.config.*
+*.dev.local.*
+*.test.local.*
+*.config.local.*
+
+# CLI / tool history files
+.bash_history
+.zsh_history
+.zsh_sessions
+.fish_history
+.node_repl_history
+.python_history
+npm-cache/
+.npm/
+.pnpm-store/
+yarn-cache/
+.yarn/
+
+# ============================
+# AI / assistant / tooling data
+# ============================
+ai/
+ai-*/
+assistants/
+assistant-workspace/
+ai-notes/
+ai-sessions/
+
+perplexity/
+Perplexity/
+**/perplexity-logs/
+**/perplexity-cache/
+
+.github-copilot/
+copilot/
+Copilot/
+**/.copilot/
+**/copilot-cache/
+
+comet/
+comet_ml/
+comet-ml/
+.mlruns/
+wandb/
+
+.vscode-remote/
+.vscode-insiders/
+.vscode-oss/
+
+# ============================
+# Machine / environment artifacts
+# ============================
+venv/
+.venv/
+env/
+ENV/
+env.bak/
+python-env/
+.conda/
+.micromamba/
+.sdk/
+sdks/
+.local/
+.local/share/
+
+.docker/
+docker-data/
+docker-volume-*/
+.vagrant/
+.vagrant.d/
+
+# ============================
+# Browser-ish / personal data
+# (defensive if accidentally copied into project)
+# ============================
+Downloads/
+downloads/
+**/Downloads/
+**/downloads/
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.rar
+*.7z
+
+history/
+History/
+bookmarks/
+Bookmarks/
+favorites/
+Favorites/
+browser-data/
+BrowserData/
+
+# ============================
+# Misc editor cruft
+# ============================
+*.swp
+*.swo
+*.tmp
+*.bak
+*.orig

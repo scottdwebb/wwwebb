@@ -1,0 +1,27 @@
+/* 1) Vendor frameworks */
+@import "vendors/bootstrap";
+
+/* 2) Design tokens (colors, spacing, etc.) */
+@import "themes/theme-tokens";
+
+/* 3) Base layer (global reset & defaults) */
+@import "base/reset"; // *, *::before, *::after reset
+@import "base/base"; // :root, html, body
+@import "base/typography"; // fonts, text, heading utilities
+@import "base/animations"; // keyframes + global animation helpers
+
+/* 4) Abstract utilities (mixins, functions, placeholders) */
+@import "abstracts/utilities";
+
+/* 5) Components (reusable blocks) */
+@import "components/section-heading";
+@import "components/hr";
+@import "components/site-nav";
+@import "components/mobile-menu";
+@import "components/service-card";
+
+/* 6) Page-level styles (compose components) */
+@import "pages/home";
+@import "pages/about";
+@import "pages/services";
+@import "pages/contact";

@@ -1,0 +1,42 @@
+/* Block */
+.section-heading {
+  margin-bottom: 3rem;
+}
+
+/* Modifier: alignment */
+.section-heading--center {
+  text-align: center;
+}
+
+/* Element: title */
+.section-heading__title {
+  @include ww-section-heading-title();
+}
+
+/* Element: word */
+.section-heading__word {
+  display: inline-block;
+}
+
+/* Modifiers: word styles */
+.section-heading__word--thin {
+  font-weight: 300;
+}
+
+.section-heading__word--accent {
+  @include ww-heading-word-accent(--theme-primary, 700);
+}
+
+.section-heading__word--bold {
+  @include ww-heading-word-accent(--theme-secondary, 800);
+}
+
+/* Element: tagline */
+.section-heading__tagline {
+  @include ww-section-heading-tagline();
+}
+
+/* Optional spacing when tagline present */
+.section-heading__title+.section-heading__tagline {
+  margin-top: -0.25rem;
+}

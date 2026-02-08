@@ -1,0 +1,22 @@
+/* base/_base.scss */
+
+/* Global CSS variables / tokens that are not theme-specific */
+:root {
+	--nav-height: 0px;
+	--transition-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Root element behavior */
+html {
+	font-size: 16px;
+	scroll-behavior: smooth;
+}
+
+/* Base body styles */
+body {
+	font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+	// overflow-x: hidden;
+	background-color: var(--theme-bg-primary);
+	color: var(--theme-text-primary);
+	transition: background-color 0.3s ease, color 0.3s ease;
+}

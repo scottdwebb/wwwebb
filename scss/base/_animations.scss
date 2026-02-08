@@ -1,0 +1,116 @@
+/* ===============================
+   Global keyframes
+   =============================== */
+
+/* Neutral fade in */
+@keyframes fadeIn {
+	from {
+		opacity: 0;
+	}
+
+	to {
+		opacity: 1;
+	}
+}
+
+/* Fade in + move up */
+@keyframes fadeInUp {
+	from {
+		opacity: 0;
+		transform: translateY(30px);
+	}
+
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+/* Fade in + move down */
+@keyframes fadeInDown {
+	from {
+		opacity: 0;
+		transform: translateY(-30px);
+	}
+
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+/* Fade in + move left (from right to original) */
+@keyframes fadeInLeft {
+	from {
+		opacity: 0;
+		transform: translateX(30px);
+	}
+
+	to {
+		opacity: 1;
+		transform: translateX(0);
+	}
+}
+
+/* Fade in + move right (from left to original) */
+@keyframes fadeInRight {
+	from {
+		opacity: 0;
+		transform: translateX(-30px);
+	}
+
+	to {
+		opacity: 1;
+		transform: translateX(0);
+	}
+}
+
+.anim {
+	&--fade-in {
+		animation: fadeIn 0.8s ease-out forwards;
+	}
+
+	&--fade-in-up {
+		animation: fadeInUp 0.8s ease-out forwards;
+	}
+
+	&--fade-in-down {
+		animation: fadeInDown 0.8s ease-out forwards;
+	}
+
+	&--fade-in-left {
+		animation: fadeInLeft 0.8s ease-out forwards;
+	}
+
+	&--fade-in-right {
+		animation: fadeInRight 0.8s ease-out forwards;
+	}
+
+	&--delay-1 {
+		animation-delay: 0.15s;
+	}
+
+	&--delay-2 {
+		animation-delay: 0.3s;
+	}
+
+	&--delay-3 {
+		animation-delay: 0.45s;
+	}
+}
+
+.anim--initial-hidden {
+	opacity: 0;
+}
+
+@media (min-width: 768px) {
+	html {
+		font-size: 17px;
+	}
+}
+
+@media (min-width: 1200px) {
+	html {
+		font-size: 18px;
+	}
+}

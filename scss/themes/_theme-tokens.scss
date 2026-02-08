@@ -1,0 +1,38 @@
+/* ==================== THEME VARIABLES ==================== */
+[data-bs-theme="light"] {
+	--theme-bg-primary: #ffffff;
+	--theme-bg-secondary: #f8f9fa;
+	--theme-text-primary: #333333;
+	--theme-text-secondary: #666666;
+	--theme-text-muted: #999999;
+	--theme-navbar-bg: rgba(255, 255, 255, 0.95);
+	--theme-navbar-shadow: rgba(0, 0, 0, 0.1);
+	--theme-card-shadow: rgba(0, 0, 0, 0.08);
+	--theme-card-shadow-hover: rgba(0, 0, 0, 0.15);
+	--theme-border: #ddd;
+	--theme-overlay: rgba(0, 0, 0, 0.4);
+	--theme-primary: #0033AA;
+	--theme-primary-hover: #3355ff;
+	--theme-primary-rgb: 0, 51, 170;
+	--theme-secondary: #ffcc33;
+	--theme-secondary-hover: #ffd866;
+}
+
+[data-bs-theme="dark"] {
+	--theme-bg-primary: #1a1a1a;
+	--theme-bg-secondary: #242424;
+	--theme-text-primary: #e0e0e0;
+	--theme-text-secondary: #b0b0b0;
+	--theme-text-muted: #808080;
+	--theme-navbar-bg: rgba(26, 26, 26, 0.95);
+	--theme-navbar-shadow: rgba(0, 0, 0, 0.5);
+	--theme-card-shadow: rgba(0, 0, 0, 0.3);
+	--theme-card-shadow-hover: rgba(0, 0, 0, 0.5);
+	--theme-border: #444;
+	--theme-overlay: rgba(0, 0, 0, 0.6);
+	--theme-primary: #f5aa23;
+	--theme-primary-hover: #ffb838;
+	--theme-primary-rgb: 245, 170, 35;
+	--theme-secondary: #0000ff;
+	--theme-secondary-hover: #3333ff;
+}

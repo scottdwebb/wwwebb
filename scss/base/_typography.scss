@@ -1,0 +1,247 @@
+/* =========================================
+   Base Typography
+   ========================================= */
+
+:root {
+	--font-body: 'Roboto', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+	--font-heading: 'Roboto Condensed', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+html {
+	font-size: 16px; // 1rem baseline
+	scroll-behavior: smooth;
+}
+
+body {
+	font-family: var(--font-body);
+	font-size: 1rem; // 16px
+	line-height: 1.6;
+	color: var(--theme-text-primary);
+	background-color: var(--theme-bg-primary);
+	-webkit-font-smoothing: antialiased;
+	text-rendering: optimizeLegibility;
+}
+
+/* Paragraphs & base text */
+p {
+	margin: 0 0 1rem;
+	font-size: clamp(0.95rem, 1.1vw, 1rem); // ~15–16px
+	line-height: 1.6;
+	color: var(--theme-text-primary);
+}
+
+small,
+.text-small {
+	font-size: clamp(0.8rem, 1vw, 0.875rem); // ~13–14px
+	line-height: 1.5;
+	color: var(--theme-text-muted);
+}
+
+/* Muted text */
+.text-muted {
+	color: var(--theme-text-muted) !important;
+}
+
+/* Lead text */
+.lead {
+	font-size: clamp(1.05rem, 1.25vw, 1.25rem); // ~17–20px
+	line-height: 1.7;
+	color: var(--theme-text-secondary);
+}
+
+/* =========================================
+   Headings (h1–h6 and .h1–.h6)
+   ========================================= */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.h1,
+.h2,
+.h3,
+.h4,
+.h5,
+.h6 {
+	font-family: var(--font-heading);
+	font-weight: 700;
+	line-height: 1.2;
+	margin: 0 0 0.75rem;
+	color: var(--theme-text-primary);
+}
+
+/* Display scale (big hero headings) */
+.display-1 {
+	font-family: var(--font-heading);
+	font-weight: 800;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	line-height: 1.1;
+	font-size: clamp(2.5rem, 6vw, 3.5rem); // 40–56px+
+}
+
+.display-2 {
+	font-family: var(--font-heading);
+	font-weight: 700;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	line-height: 1.15;
+	font-size: clamp(2.25rem, 5vw, 3rem); // 36–48px
+}
+
+/* h1–h6 scale tuned under the displays */
+
+h1,
+.h1 {
+	font-size: clamp(2.25rem, 4.8vw, 3rem); // just under display-2
+}
+
+h2,
+.h2 {
+	font-size: clamp(2rem, 4.2vw, 2.75rem); // aligns with section-heading
+}
+
+h3,
+.h3 {
+	font-size: clamp(1.75rem, 3.6vw, 2.25rem);
+}
+
+h4,
+.h4 {
+	font-size: clamp(1.5rem, 3vw, 1.875rem);
+}
+
+h5,
+.h5 {
+	font-size: clamp(1.25rem, 2.4vw, 1.5rem);
+}
+
+h6,
+.h6 {
+	font-size: clamp(1.05rem, 2vw, 1.25rem);
+}
+
+/* Section heading component alignment */
+
+.section-heading__title {
+	font-family: var(--font-heading);
+	font-size: clamp(2rem, 5vw, 3rem); // your original
+	margin: 0 0 1.5rem;
+	color: var(--theme-text-primary);
+	text-transform: uppercase;
+	letter-spacing: 0.03em;
+	word-spacing: 0.1em;
+}
+
+.section-heading__tagline {
+	margin: 0;
+	font-size: clamp(1rem, 2.5vw, 1.125rem); // your original
+	line-height: 1.8;
+	color: var(--theme-text-secondary);
+}
+
+.section-heading__title+.section-heading__tagline {
+	margin-top: -0.25rem;
+}
+
+/* Optional: uppercase utility for headings */
+.heading--upper {
+	text-transform: uppercase;
+	letter-spacing: 0.05em;
+}
+
+/* =========================================
+   Links
+   ========================================= */
+
+a {
+	color: var(--theme-primary);
+	text-decoration: underline;
+	text-decoration-thickness: 1px;
+	text-underline-offset: 0.18em;
+	transition: color 0.2s ease, text-decoration-color 0.2s ease;
+}
+
+a:hover,
+a:focus-visible {
+	color: var(--theme-primary-hover);
+	text-decoration-color: var(--theme-primary-hover);
+}
+
+/* Inverse links (for dark backgrounds) */
+.link-inverse {
+	color: var(--theme-bg-primary);
+	text-decoration-color: var(--theme-bg-primary);
+
+	&:hover,
+	&:focus-visible {
+		color: var(--theme-bg-primary);
+		text-decoration-color: var(--theme-bg-primary);
+		opacity: 0.85;
+	}
+}
+
+/* =========================================
+   Utility text classes
+   ========================================= */
+
+.text-xs {
+	font-size: clamp(0.75rem, 0.9vw, 0.8rem); // 12–12.8px
+}
+
+.text-sm {
+	font-size: clamp(0.85rem, 1vw, 0.95rem); // 13.6–15.2px
+}
+
+.text-base {
+	font-size: clamp(0.95rem, 1.1vw, 1rem); // ~15–16px
+}
+
+.text-md {
+	font-size: clamp(1.05rem, 1.3vw, 1.125rem); // ~17–18px
+}
+
+.text-lg {
+	font-size: clamp(1.2rem, 1.6vw, 1.35rem); // ~19–21.6px
+}
+
+.text-xl {
+	font-size: clamp(1.4rem, 2vw, 1.6rem); // ~22.4–25.6px
+}
+
+.text-xxl {
+	font-size: clamp(1.6rem, 2.4vw, 2rem); // ~25.6–32px
+}
+
+/* Weight utilities */
+
+.text-thin {
+	font-weight: 300;
+}
+
+.text-normal {
+	font-weight: 400;
+}
+
+.text-medium {
+	font-weight: 500;
+}
+
+.text-bold {
+	font-weight: 700;
+}
+
+/* Alignment helpers */
+.text-center {
+	text-align: center !important;
+}
+
+.text-right {
+	text-align: right !important;
+}
+
+.text-left {
+	text-align: left !important;
+}

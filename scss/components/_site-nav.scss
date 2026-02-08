@@ -1,0 +1,230 @@
+/* ==================== SITE NAV COMPONENT ==================== */
+
+:root {
+	--site-nav-height: 64px;
+	/* mobile, adjust to your nav */
+}
+
+.site-nav {
+	min-height: var(--site-nav-height);
+}
+
+@media (min-width: 768px) {
+	:root {
+		--site-nav-height: 80px;
+	}
+}
+
+@media (min-width: 992px) {
+	:root {
+		--site-nav-height: 96px;
+	}
+}
+
+.site-nav,
+.navbar-custom {
+	position: fixed;
+	top: -100px; // Hidden by default
+	left: 0;
+	right: 0;
+	z-index: 1030;
+	width: 100%;
+	padding: 1rem 0;
+	background-color: var(--theme-primary); // Primary theme color
+	border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+	box-shadow: 0 2px 12px rgba(0, 0, 0, 0.15);
+	transition: top 0.4s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.3s ease;
+
+	// Show navbar when active
+	&.navbar-visible,
+	.site-nav--visible {
+		top: 0;
+	}
+}
+
+// Navbar brand
+.site-nav__brand {
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+	font-size: 1.5rem;
+	font-weight: 700;
+	color: white; // White text on primary background
+	transition: opacity 0.3s ease, transform 0.3s ease;
+
+	&:hover,
+	&:focus {
+		opacity: 0.9;
+		transform: scale(1.02);
+	}
+}
+
+.site-nav__logo {
+	height: 50px;
+	width: 50px;
+	transition: transform 0.3s ease;
+
+	&:hover {
+		transform: scale(1.05);
+	}
+}
+
+// Nav links styling
+.site-nav__link,
+.nav-link {
+	position: relative;
+	font-size: 1rem;
+	font-weight: 500;
+	color: rgba(255, 255, 255, 0.9); // White text with slight transparency
+	padding: 0.5rem 1rem;
+	transition: color 0.3s ease, background-color 0.3s ease;
+	border-radius: 6px;
+
+	&:hover,
+	&:focus {
+		color: white;
+		background-color: rgba(255, 255, 255, 0.1);
+	}
+
+	// Active state
+	&.active {
+		color: white;
+		font-weight: 600;
+		background-color: rgba(255, 255, 255, 0.15);
+
+		&::after {
+			content: '';
+			position: absolute;
+			bottom: 0.25rem;
+			left: 1rem;
+			right: 1rem;
+			height: 2px;
+			background-color: white;
+			border-radius: 1px;
+		}
+	}
+
+	// Underline animation on hover
+	&::before {
+		content: '';
+		position: absolute;
+		bottom: 0.25rem;
+		left: 50%;
+		width: 0;
+		height: 2px;
+		background-color: white;
+		transition: width 0.3s ease, left 0.3s ease;
+		border-radius: 1px;
+	}
+
+	&:hover::before {
+		width: calc(100% - 2rem);
+		left: 1rem;
+	}
+
+	&.active::before {
+		display: none;
+	}
+}
+
+// Theme toggle button in navbar (desktop)
+.theme-toggle-nav,
+.site-nav__theme-toggle {
+	background: rgba(255, 255, 255, 0.1);
+	border: 2px solid rgba(255, 255, 255, 0.3);
+	border-radius: 50%;
+	width: 40px;
+	height: 40px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	cursor: pointer;
+	transition: all 0.3s ease;
+	color: white;
+	margin-left: 1rem;
+
+	&:hover,
+	&:focus {
+		background-color: rgba(255, 255, 255, 0.2);
+		border-color: white;
+		transform: rotate(15deg) scale(1.1);
+	}
+
+	&:focus-visible {
+		outline: 2px solid white;
+		outline-offset: 2px;
+	}
+
+	i {
+		font-size: 1.2rem;
+		transition: transform 0.3s ease;
+	}
+}
+
+// Navbar toggler (mobile hamburger)
+.site-nav__toggle {
+	border: 2px solid rgba(255, 255, 255, 0.5);
+	border-radius: 8px;
+	padding: 0.5rem 0.75rem;
+	transition: all 0.3s ease;
+	color: white;
+	background: transparent;
+
+	&:hover,
+	&:focus {
+		background-color: rgba(255, 255, 255, 0.1);
+		border-color: white;
+	}
+
+	&:focus-visible {
+		outline: 2px solid white;
+		outline-offset: 2px;
+	}
+
+	// Return to normal state (not .active) when offcanvas closes
+	&:not(.active) {
+		border-color: rgba(255, 255, 255, 0.5);
+		background: transparent;
+	}
+
+	// Active state when offcanvas is open
+	&.active {
+		border-color: white;
+		background-color: rgba(255, 255, 255, 0.15);
+	}
+
+	.bi-list {
+		font-size: 1.5rem;
+	}
+}
+
+// Desktop navigation (md and up)
+@media (min-width: 768px) {
+	.navbar-expand-md .navbar-nav {
+		align-items: center;
+	}
+
+	.site-nav {
+		padding: 0.75rem 0;
+	}
+}
+
+/* Company name hide on mobile (your old rule was max-width: 767px) */
+.site-nav__company-name,
+.navbar-brand .company-name {
+	@media (max-width: 767px) {
+		display: none;
+	}
+}
+
+// Ensure proper stacking context
+.site-nav {
+	display: block;
+	visibility: visible;
+	opacity: 1;
+}
+
+/* Scroll margin for in-page links (adjust as needed) */
+section[id] {
+	scroll-margin-top: var(--site-nav-height);
+}

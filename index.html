@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title></title>
+	<meta name="description" content="Modern portfolio website showcasing design and development services">
+
+	<!-- Bootstrap 5.3.3 CSS -->
+	<link rel="stylesheet" href="node_modules/bootstrap-icons/font/bootstrap-icons.min.css">
+	<link rel="stylesheet" href="css/main.css">
+
+	<!-- Google Fonts -->
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link
+		href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;600;700&family=Roboto+Condensed:wght@300;400;500;600;700;800;900&display=swap"
+		rel="stylesheet">
+
+</head>
+
+<body data-bs-spy="scroll" data-bs-target="#navbar-custom" data-bs-offset="0" data-bs-smooth-scroll="true" tabindex="0">
+
+	<!-- Navbar -->
+	<nav class="navbar navbar-expand-md navbar-custom site-nav" id="navbar-custom" role="navigation"
+		aria-label="Main navigation">
+		<div class="container-fluid px-3 px-md-4 site-nav__inner">
+			<a class="navbar-brand site-nav__brand" href="#home" aria-label="Go to home section">
+				<img class="site-nav__logo" src="./images/www-logo__dark.png" alt="Dark theme Logo">
+				<span class="company-name site-nav__company-name"><span
+						class="section-heading__word--thin">WorldWide</span><span
+						class="section-heading__word--bold">Webb</span></span>
+			</a>
+
+			<!-- Mobile offcanvas toggle -->
+			<button class="navbar-toggler site-nav__toggle" type="button" data-bs-toggle="offcanvas"
+				data-bs-target="#offcanvasNav" aria-controls="offcanvasNav" aria-label="Toggle navigation menu">
+				<i class="bi bi-list fs-3 site-nav__toggle-icon" aria-hidden="true"></i>
+			</button>
+
+			<!-- 	<nav id="navbar-custom" class="navbar">
+		<a class="nav-link site-nav__link" href="#home">Home</a>
+		<a class="nav-link site-nav__link" href="#about">About</a>
+		<a class="nav-link site-nav__link" href="#services">Services</a>
+		<a class="nav-link site-nav__link" href="#contact">Contact</a>
+	</nav>
+
+	<main>
+		<section id="home" style="height:100vh; border:1px solid red;">Home</section>
+		<section id="about" style="height:100vh; border:1px solid green;">About</section>
+		<section id="services" style="height:100vh; border:1px solid blue;">Services</section>
+		<section id="contact" style="height:100vh; border:1px solid orange;">Contact</section>
+	</main> -->
+
+			<!-- Desktop Navigation (visible md and up) -->
+			<div class="collapse navbar-collapse site-nav__collapse" id="navbarNav">
+				<ul class="navbar-nav ms-auto site-nav__list" role="menubar">
+					<li class="site-nav__item" role="none"><a class="nav-link site-nav__link" href="#home" role="menuitem"
+							data-bs-toggle="tooltip" data-bs-placement="bottom" title="Return to home section">Home</a></li>
+					<li class="site-nav__item" role="none"><a class="nav-link site-nav__link" href="#about" role="menuitem"
+							data-bs-toggle="tooltip" data-bs-placement="bottom" title="Learn about our team">About</a></li>
+					<li class="site-nav__item" role="none"><a class="nav-link site-nav__link" href="#services" role="menuitem"
+							data-bs-toggle="tooltip" data-bs-placement="bottom" title="View our services">Services</a></li>
+					<li class="site-nav__item" role="none"><a class="nav-link site-nav__link" href="#contact" role="menuitem"
+							data-bs-toggle="tooltip" data-bs-placement="bottom" title="Get in touch with us">Contact</a></li>
+				</ul>
+
+				<!-- Theme toggle in navbar (desktop) -->
+				<button id="themeToggleNav" class="theme-toggle-nav site-nav__theme-toggle" type="button"
+					aria-label="Toggle dark/light theme" aria-live="polite" data-bs-toggle="tooltip" data-bs-placement="bottom"
+					title="Switch theme">
+					<i class="bi bi-moon-stars-fill" aria-hidden="true"></i>
+				</button>
+			</div>
+		</div>
+	</nav>
+
+	<!-- Offcanvas Navigation (mobile only) -->
+	<div class="offcanvas offcanvas-end offcanvas-custom mobile-menu" tabindex="-1" id="offcanvasNav"
+		aria-labelledby="offcanvasNavLabel" role="dialog">
+		<div class="offcanvas-header mobile-menu__header">
+			<h2 class="offcanvas-title h5 mobile-menu__title" id="offcanvasNavLabel">Menu</h2>
+			<button type="button" class="btn-close mobile-menu__close" data-bs-dismiss="offcanvas"
+				aria-label="Close navigation menu"></button>
+		</div>
+		<div class="offcanvas-body mobile-menu__body">
+			<nav id="mobileNav" class="mobile-menu__nav" aria-label="Mobile navigation">
+				<ul class="nav flex-column" role="menubar">
+					<li class="mobile-menu__item" role="none"><a class="nav-link mobile-menu__link" href="#home"
+							data-bs-dismiss="offcanvas" role="menuitem">Home</a></li>
+					<li class="mobile-menu__item" role="none"><a class="nav-link mobile-menu__link" href="#about"
+							data-bs-dismiss="offcanvas" role="menuitem">About</a></li>
+					<li class="mobile-menu__item" role="none"><a class="nav-link mobile-menu__link" href="#services"
+							data-bs-dismiss="offcanvas" role="menuitem">Services</a>
+					</li>
+					<li class="mobile-menu__item" role="none"><a class="nav-link mobile-menu__link" href="#contact"
+							data-bs-dismiss="offcanvas" role="menuitem">Contact</a>
+					</li>
+				</ul>
+			</nav>
+		</div>
+	</div>
+
+	<!-- Landing Section with Carousel -->
+	<section id="home" class="landing-section hero" aria-label="Hero carousel">
+		<div id="heroCarousel" class="carousel slide carousel-fade hero__carousel" data-bs-ride="carousel" role="region"
+			aria-roledescription="carousel" aria-label="Hero carousel with 3 slides">
+			<div class="carousel-indicators hero__indicators">
+				<button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active" aria-current="true"
+					aria-label="Go to slide 1 of 3"></button>
+				<button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1"
+					aria-label="Go to slide 2 of 3"></button>
+				<button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2"
+					aria-label="Go to slide 3 of 3"></button>
+			</div>
+			<div class="carousel-inner hero__inner">
+				<div class="carousel-item active hero__slide" role="group" aria-roledescription="slide" aria-label="1 of 3">
+					<div class="carousel-overlay hero__overlay hero__overlay--opacity-40"></div>
+					<div class="carousel-caption hero__caption">
+						<h1 class="landing-title hero__title">Welcome to Innovation</h1>
+						<p class="landing-tagline hero__tagline">Building Tomorrow's Digital Experiences Today</p>
+						<a href="#about" class="landing-btn scroll-link hero__cta"
+							aria-label="Discover more about our services">Discover
+							More</a>
+					</div>
+				</div>
+				<div class="carousel-item hero__slide" role="group" aria-roledescription="slide" aria-label="2 of 3">
+					<div class="carousel-overlay hero__overlay hero__overlay--opacity-40"></div>
+					<div class="carousel-caption hero__caption">
+						<h1 class="landing-title hero__title">Creative Solutions</h1>
+						<p class="landing-tagline hero__tagline">Transforming Ideas into Reality</p>
+						<a href="#about" class="landing-btn scroll-link hero__cta"
+							aria-label="Discover more about our services">Discover
+							More</a>
+					</div>
+				</div>
+				<div class="carousel-item" role="group" aria-roledescription="slide" aria-label="3 of 3">
+					<div class="carousel-overlay hero__overlay hero__overlay--opacity-40"></div>
+					<div class="carousel-caption hero__caption">
+						<h1 class="landing-title hero__title">Design Excellence</h1>
+						<p class="landing-tagline hero__tagline">Where Vision Meets Execution</p>
+						<a href="#about" class="landing-btn scroll-link hero__cta"
+							aria-label="Discover more about our services">Discover
+							More</a>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="scroll-indicator hero__scroll-indicator" aria-hidden="true">
+			<i class="bi bi-chevron-down"></i>
+		</div>
+	</section>
+
+	<!-- About Section -->
+	<section id="about" class="about-section about" aria-labelledby="about-heading">
+		<div class="container">
+			<div class="row">
+				<div class="section-heading section-heading--center text-center mb-5">
+					<h2 class="section-title section-heading__title" id="about-heading">
+						<span class="section-heading__word section-heading__word--thin">ABOUT</span>
+						<span class="section-heading__word section-heading__word--accent">US</span>
+					</h2>
+				</div>
+			</div>
+			<div class="row">
+				<div class="col-lg-1"></div>
+				<div class="col-lg-3">
+					<div class="about-content about__content animated fade-in-left">
+						<img src="images/photo-placeholder.jpg" class="about__image" alt="About me - WorldWideWebb">
+					</div>
+				</div>
+				<div class="col-lg-6">
+					<div class="about-content about__content animated fade-in-right delay-200">
+						<p class="about-text about__text">
+							We are a team of passionate designers and developers dedicated to creating exceptional
+							digital experiences. Our mission is to transform ideas into beautiful, functional
+							solutions that make a difference.
+						</p>
+						<p class="about-text about__text">
+							With years of experience in web development, UI/UX design, and digital strategy, we
+							bring expertise and creativity to every project. Let's build something amazing together.
+						</p>
+					</div>
+				</div>
+			</div>
+
+			<hr />
+
+			<div class="row align-items-center">
+
+			</div>
+		</div>
+	</section>
+
+	<!-- Services Section -->
+	<section id="services" class="services-section services" aria-labelledby="services-heading">
+		<div class="container">
+			<div class="section-heading section-heading--center text-center mb-5">
+				<h2 class="section-title section-heading__title" id="services-heading">
+					<span class="section-heading__word section-heading__word--thin">OUR</span>
+					<span class="section-heading__word section-heading__word--accent">SERVICES</span>
+				</h2>
+
+				<p class="section-tagline section-heading__tagline">
+					Comprehensive solutions tailored to your needs
+				</p>
+			</div>
+
+			<div class="row g-4">
+				<!-- Card 1: UI/UX Design -->
+				<div class="col-md-6 col-lg-4">
+					<div class="service-card animated slide-in-up delay-100">
+						<div class="service-icon">
+							<i class="bi bi-palette"></i>
+						</div>
+						<h3 class="service-title">UI/UX Design</h3>
+						<p class="service-description">Creating intuitive and engaging user interfaces that delight
+							users and drive results.</p>
+					</div>
+				</div>
+				<!-- Card 2: Web Development -->
+				<div class="col-md-6 col-lg-4">
+					<div class="service-card animated slide-in-up delay-200">
+						<div class="service-icon">
+							<i class="bi bi-code-slash"></i>
+						</div>
+						<h3 class="service-title">Web Development</h3>
+						<p class="service-description">Building responsive, fast, and scalable web applications
+							using modern technologies.</p>
+					</div>
+				</div>
+				<!-- Card 3: Mobile Apps -->
+				<div class="col-md-6 col-lg-4">
+					<div class="service-card animated slide-in-up delay-300">
+						<div class="service-icon">
+							<i class="bi bi-phone"></i>
+						</div>
+						<h3 class="service-title">Mobile Apps</h3>
+						<p class="service-description">Developing native and cross-platform mobile applications for
+							iOS and Android.</p>
+					</div>
+				</div>
+				<!-- Card 4: Digital Strategy -->
+				<div class="col-md-6 col-lg-4">
+					<div class="service-card animated slide-in-up delay-400">
+						<div class="service-icon">
+							<i class="bi bi-graph-up"></i>
+						</div>
+						<h3 class="service-title">Digital Strategy</h3>
+						<p class="service-description">Crafting data-driven strategies to help your business grow
+							and succeed online.</p>
+					</div>
+				</div>
+				<!-- Card 5: Security -->
+				<div class="col-md-6 col-lg-4">
+					<div class="service-card animated slide-in-up delay-500">
+						<div class="service-icon">
+							<i class="bi bi-shield-check"></i>
+						</div>
+						<h3 class="service-title">Security</h3>
+						<p class="service-description">Implementing robust security measures to protect your digital
+							assets and data.</p>
+					</div>
+				</div>
+				<!-- Card 6: Performance -->
+				<div class="col-md-6 col-lg-4">
+					<div class="service-card animated slide-in-up delay-600">
+						<div class="service-icon">
+							<i class="bi bi-lightning"></i>
+						</div>
+						<h3 class="service-title">Performance</h3>
+						<p class="service-description">Optimizing speed and performance for the best user experience
+							possible.</p>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- Contact Section -->
+	<section id="contact" class="contact-section" aria-labelledby="contact-heading">
+		<div class="container">
+			<div class="row justify-content-center">
+				<div class="col-lg-8">
+					<div class="text-center mb-5">
+						<h2 class="about-title section-title" id="contact-heading">
+							<span class="thin">GET IN</span> <span class="bold">TOUCH</span>
+						</h2>
+						<p class="about-text section-tagline">Have a project in mind? Let's talk about it.</p>
+					</div>
+
+					<form class="contact-form animated fade-in-up" aria-label="Contact form">
+						<div class="row g-3">
+							<div class="col-md-6">
+								<label for="contactName" class="visually-hidden">Your Name</label>
+								<input type="text" id="contactName" class="form-control" placeholder="Your Name" required
+									aria-required="true">
+							</div>
+							<div class="col-md-6">
+								<label for="contactEmail" class="visually-hidden">Your Email</label>
+								<input type="email" id="contactEmail" class="form-control" placeholder="Your Email" required
+									aria-required="true">
+							</div>
+							<div class="col-12">
+								<label for="contactSubject" class="visually-hidden">Subject</label>
+								<input type="text" id="contactSubject" class="form-control" placeholder="Subject" required
+									aria-required="true">
+							</div>
+							<div class="col-12">
+								<label for="contactMessage" class="visually-hidden">Your Message</label>
+								<textarea id="contactMessage" class="form-control" rows="5" placeholder="Your Message" required
+									aria-required="true"></textarea>
+							</div>
+							<div class="col-12 text-center">
+								<button type="submit" class="btn btn-primary">Send Message</button>
+							</div>
+						</div>
+					</form>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- Theme Toggle Button (mobile only - hidden on md+) -->
+	<button id="themeToggle" class="theme-toggle" type="button" aria-label="Toggle dark/light theme" aria-live="polite">
+		<i class="bi bi-moon-stars-fill" aria-hidden="true"></i>
+	</button>
+
+	<!-- Scroll to Top Button -->
+	<button id="scrollToTop" class="scroll-to-top" type="button" aria-label="Scroll to top">
+		<i class="bi bi-arrow-up" aria-hidden="true"></i>
+	</button>
+
+	<!-- Bootstrap Bundle JS (includes Popper) -->
+	<script src="node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+	<!-- Custom JS -->
+	<script src="js/main.js"></script>
+</body>
+
+</html>

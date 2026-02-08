@@ -1,0 +1,77 @@
+/* scss/components/_hr.scss */
+
+/* Optional baseline so plain <hr> still looks acceptable */
+hr {
+  border: 0;
+  height: 2px;
+  margin: 1.25rem auto;
+  background-color: var(--theme-border);
+  opacity: 0.6;
+}
+
+/* BEM block */
+.divider {
+  /* Local tokens (custom props) */
+  --divider-color: var(--theme-border);
+  --divider-opacity: 0.6;
+  --divider-thickness: 2px;
+  --divider-radius: 999px;
+  --divider-width: 100%;
+
+  border: 0;
+  height: var(--divider-thickness);
+  width: var(--divider-width);
+  margin: 1.25rem auto;
+
+  background-color: var(--divider-color);
+  opacity: var(--divider-opacity);
+  border-radius: var(--divider-radius);
+}
+
+/* Width modifiers */
+.divider--full {
+  --divider-width: 100%;
+}
+
+.divider--lg {
+  --divider-width: 72%;
+}
+
+.divider--md {
+  --divider-width: 48%;
+}
+
+.divider--sm {
+  --divider-width: 28%;
+}
+
+.divider--xs {
+  --divider-width: 16%;
+}
+
+/* Thickness modifiers */
+.divider--thin {
+  --divider-thickness: 1px;
+}
+
+.divider--thick {
+  --divider-thickness: 4px;
+}
+
+/* Color modifiers tied to *your* theme tokens */
+.divider--primary {
+  --divider-color: var(--theme-primary);
+}
+
+.divider--secondary {
+  --divider-color: var(--theme-secondary);
+}
+
+/* Optional: stronger/lighter variants */
+.divider--muted {
+  --divider-opacity: 0.35;
+}
+
+.divider--solid {
+  --divider-opacity: 1;
+}

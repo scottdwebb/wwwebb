@@ -1,0 +1,27 @@
+{
+  "name": "wwwebb",
+  "version": "1.0.0",
+  "description": "Professional portfolio website with Bootstrap 5",
+  "main": "index.html",
+  "scripts": {
+    "sass": "sass -I node_modules scss/main.scss css/main.css",
+    "sass:watch": "sass --watch -I node_modules scss/main.scss:css/main.css",
+    "sass:prod": "sass -I node_modules scss/main.scss css/main.css --style=compressed",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "portfolio",
+    "bootstrap",
+    "responsive",
+    "web-design"
+  ],
+  "author": "WWWebb",
+  "license": "MIT",
+  "dependencies": {
+    "bootstrap": "^5.3.8",
+    "bootstrap-icons": "^1.13.1"
+  },
+  "devDependencies": {
+    "sass": "^1.97.3"
+  }
+}

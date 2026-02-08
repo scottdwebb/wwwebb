@@ -1,0 +1,199 @@
+// Generic heading style mixin (token-aware)
+@mixin ww-section-heading-title($size: clamp(2rem, 5vw, 3rem),
+	$letter-spacing: 0.03em,
+	$word-spacing: 0.1em) {
+	font-size: $size;
+	margin: 0 0 1.5rem;
+	color: var(--theme-text-primary);
+	text-transform: uppercase;
+	letter-spacing: $letter-spacing;
+	word-spacing: $word-spacing;
+}
+
+// Generic tagline mixin
+@mixin ww-section-heading-tagline($size: clamp(1rem, 2.5vw, 1.125rem),
+	$line-height: 1.8) {
+	margin: 0;
+	font-size: $size;
+	line-height: $line-height;
+	color: var(--theme-text-secondary);
+}
+
+// Accent word mixin so you can re-use theme colors
+@mixin ww-heading-word-accent($color-var, $weight: 700) {
+	font-weight: $weight;
+	color: var($color-var);
+}
+
+
+
+/* Project utilities: animations and small helpers (safe to import globally) */
+
+@keyframes pulse {
+	0% {
+		transform: scale(1);
+		opacity: 1;
+	}
+
+	50% {
+		transform: scale(1.08);
+		opacity: 0.95;
+	}
+
+	100% {
+		transform: scale(1);
+		opacity: 1;
+	}
+}
+
+/* Example utility (optional): visually-hidden helper */
+.visually-hidden {
+	position: absolute !important;
+	width: 1px !important;
+	height: 1px !important;
+	padding: 0 !important;
+	margin: -1px !important;
+	overflow: hidden !important;
+	clip: rect(0, 0, 0, 0) !important;
+	white-space: nowrap !important;
+	border: 0 !important;
+}
+
+/* Text size utilities (body scale, 16px base) */
+
+.u-text-sm {
+	font-size: clamp(0.85rem, 1vw, 0.95rem); // ~13.6–15.2px
+}
+
+.u-text-base {
+	font-size: clamp(0.95rem, 1.1vw, 1rem); // ~15–16px
+}
+
+.u-text-md {
+	font-size: clamp(1.05rem, 1.3vw, 1.125rem); // ~17–18px
+}
+
+.u-text-lg {
+	font-size: clamp(1.2rem, 1.6vw, 1.35rem); // ~19–21.6px
+}
+
+.u-text-xl {
+	font-size: clamp(1.4rem, 2vw, 1.6rem); // ~22–25.6px
+}
+
+.u-text-xxl {
+	font-size: clamp(1.6rem, 2.5vw, 2rem); // ~25.6–32px
+}
+
+/* Weights */
+
+.u-text-thin {
+	font-weight: 300;
+}
+
+.u-text-normal {
+	font-weight: 400;
+}
+
+.u-text-medium {
+	font-weight: 500;
+}
+
+.u-text-bold {
+	font-weight: 700;
+}
+
+/* Heading size utilities (h1 - h6 and display) */
+
+.u-heading-display-1 {
+	font-family: var(--font-heading);
+	font-weight: 800;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	line-height: 1.1;
+	font-size: clamp(2.5rem, 6vw, 3.5rem);
+}
+
+.u-heading-display-2 {
+	font-family: var(--font-heading);
+	font-weight: 700;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	line-height: 1.15;
+	font-size: clamp(2.25rem, 5vw, 3rem);
+}
+
+.u-heading-h1 {
+	font-family: var(--font-heading);
+	font-weight: 700;
+	line-height: 1.2;
+	font-size: clamp(2.25rem, 4.8vw, 3rem);
+}
+
+.u-heading-h2 {
+	font-family: var(--font-heading);
+	font-weight: 700;
+	line-height: 1.2;
+	font-size: clamp(2rem, 4.2vw, 2.75rem);
+}
+
+.u-heading-h3 {
+	font-family: var(--font-heading);
+	font-weight: 700;
+	line-height: 1.2;
+	font-size: clamp(1.75rem, 3.6vw, 2.25rem);
+}
+
+.u-heading-h4 {
+	font-family: var(--font-heading);
+	font-weight: 700;
+	line-height: 1.2;
+	font-size: clamp(1.5rem, 3vw, 1.875rem);
+}
+
+.u-heading-h5 {
+	font-family: var(--font-heading);
+	font-weight: 700;
+	line-height: 1.2;
+	font-size: clamp(1.25rem, 2.4vw, 1.5rem);
+}
+
+.u-heading-h6 {
+	font-family: var(--font-heading);
+	font-weight: 700;
+	line-height: 1.2;
+	font-size: clamp(1.05rem, 2vw, 1.25rem);
+}
+
+/* Uppercase helper */
+
+.u-heading-upper {
+	text-transform: uppercase;
+	letter-spacing: 0.05em;
+}
+
+/* Link helper */
+
+.u-link {
+	color: var(--theme-primary);
+	text-decoration: underline;
+	text-decoration-thickness: 1px;
+	text-underline-offset: 0.18em;
+	transition: color 0.2s ease, text-decoration-color 0.2s ease;
+}
+
+.u-link:hover,
+.u-link:focus-visible {
+	color: var(--theme-primary-hover);
+	text-decoration-color: var(--theme-primary-hover);
+}
+
+.u-link-inverse {
+	color: var(--theme-bg-primary);
+	text-decoration-color: var(--theme-bg-primary);
+
+	&:hover,
+	&:focus-visible {
+		opacity: 0.85;
+	}
+}
