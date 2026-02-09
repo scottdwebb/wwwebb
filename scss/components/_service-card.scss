@@ -10,7 +10,7 @@
 	height: 100%;
 	opacity: 0;
 	transform: translateY(40px);
-	border: 1px solid transparent;
+	border: 0.5px solid transparent;
 }
 
 /* Border layer */
@@ -34,7 +34,7 @@
 /* Hover/focus */
 .service-card:hover,
 .service-card:focus-within {
-	transform: translateY(-15px) scale(1.05);
+	transform: translateY(-10px) scale(1.05);
 	box-shadow: 0 20px 50px var(--theme-card-shadow-hover);
 	border: 1px solid var(--theme-primary);
 }

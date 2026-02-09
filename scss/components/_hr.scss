@@ -3,8 +3,8 @@
 /* Optional baseline so plain <hr> still looks acceptable */
 hr {
   border: 0;
-  height: 2px;
-  margin: 1.25rem auto;
+  height: 1px;
+  margin: auto;
   background-color: var(--theme-border);
   opacity: 0.6;
 }
@@ -13,15 +13,14 @@ hr {
 .divider {
   /* Local tokens (custom props) */
   --divider-color: var(--theme-border);
-  --divider-opacity: 0.6;
-  --divider-thickness: 2px;
+  --divider-opacity: 0.65;
+  --divider-thickness: 1px;
   --divider-radius: 999px;
   --divider-width: 100%;
 
   border: 0;
   height: var(--divider-thickness);
   width: var(--divider-width);
-  margin: 1.25rem auto;
 
   background-color: var(--divider-color);
   opacity: var(--divider-opacity);
@@ -51,7 +50,7 @@ hr {
 
 /* Thickness modifiers */
 .divider--thin {
-  --divider-thickness: 1px;
+  --divider-thickness: 2px;
 }
 
 .divider--thick {
@@ -73,5 +72,5 @@ hr {
 }
 
 .divider--solid {
-  --divider-opacity: 1;
+  --divider-opacity: 0.85;
 }

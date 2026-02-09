@@ -9253,43 +9253,57 @@ textarea.form-control-lg {
   }
 }
 /* 2) Design tokens (colors, spacing, etc.) */
-/* ==================== THEME VARIABLES ==================== */
+/* scss/themes/_theme-tokens.scss */
+/* Light mode */
 [data-bs-theme=light] {
-  --theme-bg-primary: #ffffff;
-  --theme-bg-secondary: #f8f9fa;
-  --theme-text-primary: #333333;
-  --theme-text-secondary: #666666;
-  --theme-text-muted: #999999;
-  --theme-navbar-bg: rgba(255, 255, 255, 0.95);
-  --theme-navbar-shadow: rgba(0, 0, 0, 0.1);
-  --theme-card-shadow: rgba(0, 0, 0, 0.08);
-  --theme-card-shadow-hover: rgba(0, 0, 0, 0.15);
-  --theme-border: #ddd;
-  --theme-overlay: rgba(0, 0, 0, 0.4);
-  --theme-primary: #0033AA;
-  --theme-primary-hover: #3355ff;
-  --theme-primary-rgb: 0, 51, 170;
-  --theme-secondary: #ffcc33;
-  --theme-secondary-hover: #ffd866;
+  /* Body bg and color */
+  --theme-bg-primary: #FFFFFF;
+  --theme-bg-secondary: #F8F8F8;
+  --theme-text-primary: #030303;
+  --theme-text-secondary: #444444;
+  --theme-text-muted: #565656;
+  --theme-border: #545454;
+  /* Navbar */
+  --navbar-bg-rgba: rgba(255, 255, 255, 0.92);
+  --navbar-shadow-rgba: rgba(3, 3, 3, 0.10);
+  /* Cards */
+  --card-shadow-rgba: rgba(3, 3, 3, 0.12);
+  --card-shadow-hover-rgba: rgba(3, 3, 3, 0.20);
+  /* Overlay (for modals, hero image dim, glass panels, etc.) */
+  --theme-overlay-rgba: rgba(3, 3, 3, 0.55);
+  /* Primary */
+  --theme-primary: #021A6D;
+  --theme-primary-hover: #2F3D6E;
+  --theme-primary-rgb: rgb(2, 26, 109);
+  /* Secondary (for buttons, accents, etc) */
+  --theme-secondary: #F6C744;
+  --theme-secondary-hover: #FFD866;
 }
 
+/* Dark mode */
 [data-bs-theme=dark] {
-  --theme-bg-primary: #1a1a1a;
+  /* Body bg and color */
+  --theme-bg-primary: #1A1A1A;
   --theme-bg-secondary: #242424;
-  --theme-text-primary: #e0e0e0;
-  --theme-text-secondary: #b0b0b0;
-  --theme-text-muted: #808080;
-  --theme-navbar-bg: rgba(26, 26, 26, 0.95);
-  --theme-navbar-shadow: rgba(0, 0, 0, 0.5);
-  --theme-card-shadow: rgba(0, 0, 0, 0.3);
-  --theme-card-shadow-hover: rgba(0, 0, 0, 0.5);
-  --theme-border: #444;
-  --theme-overlay: rgba(0, 0, 0, 0.6);
-  --theme-primary: #f5aa23;
-  --theme-primary-hover: #ffb838;
-  --theme-primary-rgb: 245, 170, 35;
-  --theme-secondary: #0000ff;
-  --theme-secondary-hover: #3333ff;
+  --theme-text-primary: #dadada;
+  --theme-text-secondary: #bebebe;
+  --theme-text-muted: #B2B2B2;
+  --theme-border: #BEBEBE;
+  /* Navbar */
+  --navbar-bg-rgba: rgba(26, 26, 26, 0.92);
+  --navbar-shadow-rgba: rgba(0, 0, 0, 0.55);
+  /* Cards */
+  --card-shadow-rgba: rgba(0, 0, 0, 0.55);
+  --card-shadow-hover-rgba: rgba(0, 0, 0, 0.75);
+  /* Overlay */
+  --theme-overlay-rgba: rgba(0, 0, 0, 0.65);
+  /* Primary */
+  --theme-primary: #F6C744;
+  --theme-primary-hover: #FFD866;
+  --theme-primary-rgb: rgb(246, 199, 68);
+  /* Secondary (for buttons, accents, etc) */
+  --theme-secondary: #021A6D;
+  --theme-secondary-hover: #2F3D6E;
 }
 
 /* 3) Base layer (global reset & defaults) */
@@ -9348,7 +9362,6 @@ body {
 
 /* Paragraphs & base text */
 p {
-  margin: 0 0 1rem;
   font-size: clamp(0.95rem, 1.1vw, 1rem);
   line-height: 1.6;
   color: var(--theme-text-primary);
@@ -9389,9 +9402,9 @@ h6,
 .h5,
 .h6 {
   font-family: var(--font-heading);
-  font-weight: 700;
+  font-weight: 800;
   line-height: 1.2;
-  margin: 0 0 0.75rem;
+  margin: 0 0 0.15rem;
   color: var(--theme-text-primary);
 }
 
@@ -9560,6 +9573,10 @@ a:focus-visible {
 
 .text-left {
   text-align: left !important;
+}
+
+.text-italic {
+  font-style: italic;
 }
 
 /* ===============================
@@ -9821,7 +9838,7 @@ a:focus-visible {
 /* 5) Components (reusable blocks) */
 /* Block */
 .section-heading {
-  margin-bottom: 3rem;
+  margin-bottom: 1rem;
 }
 
 /* Modifier: alignment */
@@ -9831,8 +9848,8 @@ a:focus-visible {
 
 /* Element: title */
 .section-heading__title {
-  font-size: clamp(2rem, 5vw, 3rem);
-  margin: 0 0 1.5rem;
+  font-size: clamp(2.25rem, 4.8vw, 3rem);
+  margin: 0 0 0.15rem;
   color: var(--theme-text-primary);
   text-transform: uppercase;
   letter-spacing: 0.03em;
@@ -9850,7 +9867,7 @@ a:focus-visible {
 }
 
 .section-heading__word--accent {
-  font-weight: 700;
+  font-weight: 800;
   color: var(--theme-primary);
 }
 
@@ -9861,7 +9878,7 @@ a:focus-visible {
 
 /* Element: tagline */
 .section-heading__tagline {
-  margin: 0;
+  margin: 0 0 0.15rem;
   font-size: clamp(1rem, 2.5vw, 1.125rem);
   line-height: 1.8;
   color: var(--theme-text-secondary);
@@ -9869,15 +9886,15 @@ a:focus-visible {
 
 /* Optional spacing when tagline present */
 .section-heading__title + .section-heading__tagline {
-  margin-top: -0.25rem;
+  margin-top: 0.05rem;
 }
 
 /* scss/components/_hr.scss */
 /* Optional baseline so plain <hr> still looks acceptable */
 hr {
   border: 0;
-  height: 2px;
-  margin: 1.25rem auto;
+  height: 1px;
+  margin: auto;
   background-color: var(--theme-border);
   opacity: 0.6;
 }
@@ -9886,14 +9903,13 @@ hr {
 .divider {
   /* Local tokens (custom props) */
   --divider-color: var(--theme-border);
-  --divider-opacity: 0.6;
-  --divider-thickness: 2px;
+  --divider-opacity: 0.65;
+  --divider-thickness: 1px;
   --divider-radius: 999px;
   --divider-width: 100%;
   border: 0;
   height: var(--divider-thickness);
   width: var(--divider-width);
-  margin: 1.25rem auto;
   background-color: var(--divider-color);
   opacity: var(--divider-opacity);
   border-radius: var(--divider-radius);
@@ -9922,7 +9938,7 @@ hr {
 
 /* Thickness modifiers */
 .divider--thin {
-  --divider-thickness: 1px;
+  --divider-thickness: 2px;
 }
 
 .divider--thick {
@@ -9944,7 +9960,7 @@ hr {
 }
 
 .divider--solid {
-  --divider-opacity: 1;
+  --divider-opacity: 0.85;
 }
 
 /* ==================== SITE NAV COMPONENT ==================== */
@@ -10156,8 +10172,8 @@ section[id] {
 
 /* ==================== MOBILE-MENU COMPONENT ==================== */
 .mobile-menu__panel {
-  width: 280px !important;
-  max-width: 85vw;
+  width: 200px !important;
+  max-width: 65vw;
 }
 
 .offcanvas-backdrop {
@@ -10195,7 +10211,7 @@ section[id] {
   height: 100%;
   opacity: 0;
   transform: translateY(40px);
-  border: 1px solid transparent;
+  border: 0.5px solid transparent;
 }
 
 /* Border layer */
@@ -10219,7 +10235,7 @@ section[id] {
 /* Hover/focus */
 .service-card:hover,
 .service-card:focus-within {
-  transform: translateY(-15px) scale(1.05);
+  transform: translateY(-10px) scale(1.05);
   box-shadow: 0 20px 50px var(--theme-card-shadow-hover);
   border: 1px solid var(--theme-primary);
 }
@@ -10478,13 +10494,13 @@ section[id] {
 /* Image (old + new) */
 .about-image,
 .about__image {
-  width: clamp(260px, 50%, 420px);
+  width: clamp(180px, 50%, 360px);
   height: auto;
-  display: block;
+  display: flex;
+  justify-content: center;
   border-radius: 12px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
-  margin-left: auto;
-  margin-right: auto;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  margin-bottom: 2rem;
   opacity: 1;
 }
 .about-image.animate-in,
@@ -10495,7 +10511,7 @@ section[id] {
 @media (min-width: 768px) {
   .about-image,
   .about__image {
-    margin-bottom: 0;
+    margin-bottom: 1rem;
   }
 }
 /* Paragraph text (old + new) */
@@ -10504,7 +10520,7 @@ section[id] {
   font-size: clamp(1rem, 2.5vw, 1.125rem);
   line-height: 1.8;
   color: var(--theme-text-secondary);
-  margin-bottom: 2rem;
+  padding: 0 1rem 1rem;
 }
 
 /* scss/pages/_services.scss */

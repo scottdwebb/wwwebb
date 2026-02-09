@@ -1,9 +1,9 @@
 // Generic heading style mixin (token-aware)
-@mixin ww-section-heading-title($size: clamp(2rem, 5vw, 3rem),
+@mixin ww-section-heading-title($size: clamp(2.25rem, 4.8vw, 3rem),
 	$letter-spacing: 0.03em,
 	$word-spacing: 0.1em) {
 	font-size: $size;
-	margin: 0 0 1.5rem;
+	margin: 0 0 0.15rem;
 	color: var(--theme-text-primary);
 	text-transform: uppercase;
 	letter-spacing: $letter-spacing;
@@ -13,14 +13,14 @@
 // Generic tagline mixin
 @mixin ww-section-heading-tagline($size: clamp(1rem, 2.5vw, 1.125rem),
 	$line-height: 1.8) {
-	margin: 0;
+	margin: 0 0 0.15rem;
 	font-size: $size;
 	line-height: $line-height;
 	color: var(--theme-text-secondary);
 }
 
 // Accent word mixin so you can re-use theme colors
-@mixin ww-heading-word-accent($color-var, $weight: 700) {
+@mixin ww-heading-word-accent($color-var, $weight: 800) {
 	font-weight: $weight;
 	color: var($color-var);
 }

@@ -1,6 +1,6 @@
 /* Block */
 .section-heading {
-  margin-bottom: 3rem;
+  margin-bottom: 1rem;
 }
 
 /* Modifier: alignment */
@@ -24,7 +24,7 @@
 }
 
 .section-heading__word--accent {
-  @include ww-heading-word-accent(--theme-primary, 700);
+  @include ww-heading-word-accent(--theme-primary, 800);
 }
 
 .section-heading__word--bold {
@@ -38,5 +38,5 @@
 
 /* Optional spacing when tagline present */
 .section-heading__title+.section-heading__tagline {
-  margin-top: -0.25rem;
+  margin-top: 0.05rem;
 }

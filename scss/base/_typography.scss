@@ -24,7 +24,7 @@ body {
 
 /* Paragraphs & base text */
 p {
-	margin: 0 0 1rem;
+
 	font-size: clamp(0.95rem, 1.1vw, 1rem); // ~15–16px
 	line-height: 1.6;
 	color: var(--theme-text-primary);
@@ -66,9 +66,9 @@ h6,
 .h5,
 .h6 {
 	font-family: var(--font-heading);
-	font-weight: 700;
+	font-weight: 800;
 	line-height: 1.2;
-	margin: 0 0 0.75rem;
+	margin: 0 0 0.15rem;
 	color: var(--theme-text-primary);
 }
 
@@ -244,4 +244,8 @@ a:focus-visible {
 
 .text-left {
 	text-align: left !important;
+}
+
+.text-italic {
+	font-style: italic;
 }
